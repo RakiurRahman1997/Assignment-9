@@ -1,0 +1,98 @@
+[
+  {
+    "plantId": 1,
+    "plantName": "Snake Plant",
+    "category": "Air Purifier",
+    "price": 18,
+    "rating": 4.8,
+    "availableStock": 10,
+    "careLevel": "Easy",
+    "description": "A hardy plant that purifies indoor air and thrives in low light. Perfect for beginners and busy plant parents.",
+    "image": "https://drive.google.com/file/d/1NASgmHMaqWe0Re6a_fb-VtgjJR7LX69O/view?usp=drive_link",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 2,
+    "plantName": "Monstera Deliciosa",
+    "category": "Tropical",
+    "price": 35,
+    "rating": 4.9,
+    "availableStock": 5,
+    "careLevel": "Moderate",
+    "description": "A stunning tropical plant with unique split leaves. Adds a touch of jungle elegance to any room.",
+    "image": "https://drive.google.com/file/d/1cU-BdNhPUc5IBLjvh_62dCvNuLbDis56/view?usp=drive_link",
+    "providerName": "Tropical Paradise"
+  },
+  {
+    "plantId": 3,
+    "plantName": "Peace Lily",
+    "category": "Air Purifier",
+    "price": 22,
+    "rating": 4.7,
+    "availableStock": 8,
+    "careLevel": "Easy",
+    "description": "Beautiful white blooms and excellent air-purifying qualities. Thrives in low to medium light.",
+    "image": "https://drive.google.com/file/d/1LgafLKrTlsTroWUXmnFOkHtTM0MihKlU/view?usp=drive_link",
+    "providerName": "Bloom & Grow"
+  },
+  {
+    "plantId": 4,
+    "plantName": "ZZ Plant",
+    "category": "Low Maintenance",
+    "price": 25,
+    "rating": 4.9,
+    "availableStock": 12,
+    "careLevel": "Very Easy",
+    "description": "Nearly indestructible plant that can survive in almost any condition. Perfect for forgetful waterers.",
+    "image": "https://drive.google.com/file/d/1kxooz_RTg73HUl3gcESJ7I-JphFug4qY/view?usp=drive_link",
+    "providerName": "Easy Care Plants"
+  },
+  {
+    "plantId": 5,
+    "plantName": "Pothos Golden",
+    "category": "Trailing",
+    "price": 15,
+    "rating": 4.6,
+    "availableStock": 15,
+    "careLevel": "Easy",
+    "description": "Fast-growing trailing plant with beautiful variegated leaves. Great for hanging baskets or shelves.",
+    "image": "https://drive.google.com/file/d/1Q2fojjFHCPgOYtGxKvL7ZiE2RgiEQqKW/view?usp=drive_link",
+    "providerName": "Vine & Climb"
+  },
+  {
+    "plantId": 6,
+    "plantName": "Fiddle Leaf Fig",
+    "category": "Statement",
+    "price": 45,
+    "rating": 4.5,
+    "availableStock": 3,
+    "careLevel": "Moderate",
+    "description": "A popular statement plant with large, glossy leaves. Requires bright, indirect light and consistent care.",
+    "image": "https://drive.google.com/file/d/18nKonOt0J3woZVWXEpz19-DF130BXDH7/view?usp=drive_link",
+    "providerName": "Statement Plants Co"
+  },
+  {
+    "plantId": 7,
+    "plantName": "Spider Plant",
+    "category": "Air Purifier",
+    "price": 12,
+    "rating": 4.7,
+    "availableStock": 20,
+    "careLevel": "Easy",
+    "description": "Easy-to-grow plant that produces baby plantlets. Excellent for air purification and pet-friendly.",
+    "image": "https://drive.google.com/file/d/1skiyVXlqvWg2s3J0Tns_yCcxTjKrG4od/view?usp=drive_link",
+    "providerName": "Green Thumb Nursery"
+  },
+  {
+    "plantId": 8,
+    "plantName": "Rubber Plant",
+    "category": "Statement",
+    "price": 30,
+    "rating": 4.6,
+    "availableStock": 6,
+    "careLevel": "Moderate",
+    "description": "A bold plant with large, dark green leaves. Adds a dramatic touch to any interior space.",
+    "image": "https://drive.google.com/file/d/1LGuNgzfk43qCZzG0DPeHhGYUf0IUyvfM/view?usp=drive_link",
+    "providerName": "Bold Botanicals"
+  }
+]

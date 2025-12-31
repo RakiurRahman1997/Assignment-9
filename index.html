@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenNest – Indoor Plant Care & Store</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar bg-base-100 shadow-lg sticky top-0 z-50">
+      <div class="navbar-start">
+        <a href="#home" class="btn btn-ghost text-xl text-green-600 font-bold"
+          >🌱 GreenNest</a
+        >
+      </div>
+      <div class="navbar-center hidden lg:flex">
+        <ul class="menu menu-horizontal px-1">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#plants" class="nav-link">Plants</a></li>
+          <li id="profile-link" class="hidden">
+            <a href="#profile" class="nav-link">My Profile</a>
+          </li>
+        </ul>
+      </div>
+      <div class="navbar-end">
+        <div id="auth-buttons" class="flex gap-2">
+          <a href="#login" class="btn btn-outline btn-sm">Login</a>
+          <a href="#signup" class="btn btn-primary btn-sm">Register</a>
+        </div>
+        <div id="user-menu" class="hidden dropdown dropdown-end">
+          <div
+            tabindex="0"
+            role="button"
+            class="btn btn-ghost btn-circle avatar"
+          >
+            <div class="w-10 rounded-full">
+              <img id="user-avatar" alt="User Avatar" />
+            </div>
+          </div>
+          <ul
+            tabindex="0"
+            class="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52"
+          >
+            <li><span id="user-name" class="font-semibold"></span></li>
+            <li><a href="#profile">My Profile</a></li>
+            <li><a href="#" id="logout-btn">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- Home Page -->
+      <div id="home-page" class="page">
+        <!-- Hero Section with Swiper -->
+        <section class="hero-section">
+          <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div
+                  class="hero min-h-screen bg-gradient-to-r from-green-50 to-emerald-50"
+                >
+                  <div class="hero-content text-center">
+                    <div class="max-w-md">
+                      <h1 class="mb-5 text-5xl font-bold text-green-800">
+                        Nurture Nature
+                      </h1>
+                      <p class="mb-5 text-lg text-gray-700">
+                        Transform your home into a green sanctuary with our
+                        curated collection of indoor plants.
+                      </p>
+                      <a href="#plants" class="btn btn-primary btn-lg"
+                        >Explore Plants</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="hero min-h-screen bg-gradient-to-r from-emerald-50 to-teal-50"
+                >
+                  <div class="hero-content text-center">
+                    <div class="max-w-md">
+                      <h1 class="mb-5 text-5xl font-bold text-green-800">
+                        Expert Care
+                      </h1>
+                      <p class="mb-5 text-lg text-gray-700">
+                        Get personalized plant care advice from our certified
+                        green experts.
+                      </p>
+                      <a href="#plants" class="btn btn-primary btn-lg"
+                        >Book Consultation</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div
+                  class="hero min-h-screen bg-gradient-to-r from-teal-50 to-cyan-50"
+                >
+                  <div class="hero-content text-center">
+                    <div class="max-w-md">
+                      <h1 class="mb-5 text-5xl font-bold text-green-800">
+                        Healthy Living
+                      </h1>
+                      <p class="mb-5 text-lg text-gray-700">
+                        Breathe cleaner air and create a calming atmosphere in
+                        your space.
+                      </p>
+                      <a href="#plants" class="btn btn-primary btn-lg"
+                        >Start Your Journey</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+          </div>
+        </section>
+
+        <!-- Top Rated Indoor Plants -->
+        <section id="plants-section" class="py-16 bg-base-100">
+          <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-800">
+              Top Rated Indoor Plants
+            </h2>
+            <div
+              id="plants-grid"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <!-- Plants will be loaded here -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Plant Care Tips -->
+        <section class="py-16 bg-green-50">
+          <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-800">
+              Plant Care Tips
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                  <h3 class="card-title text-green-600">💧 Watering</h3>
+                  <p>
+                    Water your plants when the top inch of soil feels dry.
+                    Overwatering can lead to root rot, so ensure proper
+                    drainage.
+                  </p>
+                </div>
+              </div>
+              <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                  <h3 class="card-title text-green-600">☀️ Sunlight</h3>
+                  <p>
+                    Most indoor plants thrive in bright, indirect light. Avoid
+                    direct sunlight which can scorch leaves.
+                  </p>
+                </div>
+              </div>
+              <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                  <h3 class="card-title text-green-600">🌿 Fertilizing</h3>
+                  <p>
+                    Feed your plants monthly during growing season with a
+                    balanced liquid fertilizer diluted to half strength.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Meet Our Green Experts -->
+        <section class="py-16 bg-base-100">
+          <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-800">
+              Meet Our Green Experts
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="card bg-base-100 shadow-xl">
+                <figure>
+                  <img
+                    src="https://via.placeholder.com/400x300/6366f1/ffffff?text=Sarah+Johnson"
+                    alt="Expert"
+                    class="w-full h-64 object-cover"
+                  />
+                </figure>
+                <div class="card-body">
+                  <h3 class="card-title">Sarah Johnson</h3>
+                  <p class="text-sm text-gray-600">Indoor Plant Specialist</p>
+                </div>
+              </div>
+              <div class="card bg-base-100 shadow-xl">
+                <figure>
+                  <img
+                    src="https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Michael+Chen"
+                    alt="Expert"
+                    class="w-full h-64 object-cover"
+                  />
+                </figure>
+                <div class="card-body">
+                  <h3 class="card-title">Michael Chen</h3>
+                  <p class="text-sm text-gray-600">Tropical Plant Expert</p>
+                </div>
+              </div>
+              <div class="card bg-base-100 shadow-xl">
+                <figure>
+                  <img
+                    src="https://via.placeholder.com/400x300/a855f7/ffffff?text=Emily+Rodriguez"
+                    alt="Expert"
+                    class="w-full h-64 object-cover"
+                  />
+                </figure>
+                <div class="card-body">
+                  <h3 class="card-title">Emily Rodriguez</h3>
+                  <p class="text-sm text-gray-600">
+                    Succulent & Cactus Specialist
+                  </p>
+                </div>
+              </div>
+              <div class="card bg-base-100 shadow-xl">
+                <figure>
+                  <img
+                    src="https://via.placeholder.com/400x300/c084fc/ffffff?text=David+Park"
+                    alt="Expert"
+                    class="w-full h-64 object-cover"
+                  />
+                </figure>
+                <div class="card-body">
+                  <h3 class="card-title">David Park</h3>
+                  <p class="text-sm text-gray-600">
+                    Air Purifying Plants Expert
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Plant of the Week (Extra Section) -->
+        <section class="py-16 bg-gradient-to-r from-green-100 to-emerald-100">
+          <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-800">
+              🌿 Plant of the Week
+            </h2>
+            <div
+              class="card lg:card-side bg-base-100 shadow-xl max-w-4xl mx-auto"
+            >
+              <figure>
+                <img
+                  src="https://drive.google.com/file/d/1cU-BdNhPUc5IBLjvh_62dCvNuLbDis56/view?usp=drive_link"
+                  alt="Plant of the Week"
+                  class="w-full lg:w-96 h-64 lg:h-full object-cover"
+                />
+              </figure>
+              <div class="card-body">
+                <h2 class="card-title text-2xl">Monstera Deliciosa</h2>
+                <p class="text-gray-700">
+                  This week's featured plant is the stunning Monstera Deliciosa,
+                  known for its unique split leaves and air-purifying qualities.
+                  Perfect for bright, indirect light areas.
+                </p>
+                <div class="card-actions justify-end">
+                  <a href="#plants" class="btn btn-primary">View Details</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Login Page -->
+      <div id="login-page" class="page hidden">
+        <div
+          class="hero min-h-screen bg-gradient-to-r from-green-50 to-emerald-50"
+        >
+          <div class="hero-content">
+            <div class="card w-full max-w-md shadow-2xl bg-base-100">
+              <div class="card-body">
+                <h1 class="text-3xl font-bold text-center mb-6 text-green-800">
+                  Login
+                </h1>
+                <form id="login-form">
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Email</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="login-email"
+                      placeholder="email"
+                      class="input input-bordered"
+                      required
+                    />
+                  </div>
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Password</span>
+                    </label>
+                    <div class="relative">
+                      <input
+                        type="password"
+                        id="login-password"
+                        placeholder="password"
+                        class="input input-bordered w-full"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="absolute right-3 top-1/2 transform -translate-y-1/2"
+                        id="toggle-login-password"
+                      >
+                        <i class="fas fa-eye" id="login-eye-icon"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-control mt-2">
+                    <label class="label">
+                      <a
+                        href="#forgot-password"
+                        class="label-text-alt link link-primary"
+                        >Forgot password?</a
+                      >
+                    </label>
+                  </div>
+                  <div
+                    id="login-error"
+                    class="text-error text-sm mt-2 hidden"
+                  ></div>
+                  <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                  </div>
+                </form>
+                <div class="divider">OR</div>
+                <div class="form-control">
+                  <button
+                    type="button"
+                    id="google-login-btn"
+                    class="btn btn-outline"
+                  >
+                    <i class="fab fa-google mr-2"></i> Login with Google
+                  </button>
+                </div>
+                <div class="text-center mt-4">
+                  <p class="text-sm">
+                    Don't have an account?
+                    <a href="#signup" class="link link-primary">Sign up</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signup Page -->
+      <div id="signup-page" class="page hidden">
+        <div
+          class="hero min-h-screen bg-gradient-to-r from-green-50 to-emerald-50"
+        >
+          <div class="hero-content">
+            <div class="card w-full max-w-md shadow-2xl bg-base-100">
+              <div class="card-body">
+                <h1 class="text-3xl font-bold text-center mb-6 text-green-800">
+                  Sign Up
+                </h1>
+                <form id="signup-form">
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Name</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="signup-name"
+                      placeholder="name"
+                      class="input input-bordered"
+                      required
+                    />
+                  </div>
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Email</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="signup-email"
+                      placeholder="email"
+                      class="input input-bordered"
+                      required
+                    />
+                  </div>
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Photo URL</span>
+                    </label>
+                    <input
+                      type="url"
+                      id="signup-photo"
+                      placeholder="photo URL (optional)"
+                      class="input input-bordered"
+                    />
+                  </div>
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Password</span>
+                    </label>
+                    <div class="relative">
+                      <input
+                        type="password"
+                        id="signup-password"
+                        placeholder="password"
+                        class="input input-bordered w-full"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="absolute right-3 top-1/2 transform -translate-y-1/2"
+                        id="toggle-signup-password"
+                      >
+                        <i class="fas fa-eye" id="signup-eye-icon"></i>
+                      </button>
+                    </div>
+                    <div id="password-requirements" class="mt-2 text-xs">
+                      <p class="text-gray-600">Password must contain:</p>
+                      <ul class="list-disc list-inside mt-1">
+                        <li id="req-uppercase" class="text-gray-400">
+                          At least one uppercase letter
+                        </li>
+                        <li id="req-lowercase" class="text-gray-400">
+                          At least one lowercase letter
+                        </li>
+                        <li id="req-length" class="text-gray-400">
+                          At least 6 characters
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div
+                    id="signup-error"
+                    class="text-error text-sm mt-2 hidden"
+                  ></div>
+                  <div class="form-control mt-6">
+                    <button
+                      type="submit"
+                      class="btn btn-primary"
+                      id="signup-btn"
+                    >
+                      Register
+                    </button>
+                  </div>
+                </form>
+                <div class="divider">OR</div>
+                <div class="form-control">
+                  <button
+                    type="button"
+                    id="google-signup-btn"
+                    class="btn btn-outline"
+                  >
+                    <i class="fab fa-google mr-2"></i> Sign up with Google
+                  </button>
+                </div>
+                <div class="text-center mt-4">
+                  <p class="text-sm">
+                    Already have an account?
+                    <a href="#login" class="link link-primary">Login</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plant Details Page (Protected) -->
+      <div id="plant-details-page" class="page hidden">
+        <div class="container mx-auto px-4 py-16">
+          <div id="plant-details-content">
+            <!-- Plant details will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Page -->
+      <div id="profile-page" class="page hidden">
+        <div
+          class="hero min-h-screen bg-gradient-to-r from-green-50 to-emerald-50"
+        >
+          <div class="hero-content">
+            <div class="card w-full max-w-md shadow-2xl bg-base-100">
+              <div class="card-body">
+                <h1 class="text-3xl font-bold text-center mb-6 text-green-800">
+                  My Profile
+                </h1>
+                <div class="text-center mb-6">
+                  <div class="avatar">
+                    <div class="w-24 rounded-full">
+                      <img id="profile-photo" alt="Profile Photo" />
+                    </div>
+                  </div>
+                  <h2
+                    id="profile-name"
+                    class="text-2xl font-semibold mt-4"
+                  ></h2>
+                  <p id="profile-email" class="text-gray-600"></p>
+                </div>
+                <form id="update-profile-form">
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Name</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="update-name"
+                      class="input input-bordered"
+                      required
+                    />
+                  </div>
+                  <div class="form-control">
+                    <label class="label">
+                      <span class="label-text">Photo URL</span>
+                    </label>
+                    <input
+                      type="url"
+                      id="update-photo"
+                      class="input input-bordered"
+                    />
+                  </div>
+                  <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-primary">
+                      Update Profile
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-base-200 text-base-content p-10 mt-16">
+      <nav>
+        <h6 class="footer-title">Quick Links</h6>
+        <a class="link link-hover">About</a>
+        <a class="link link-hover">Contact</a>
+        <a class="link link-hover">Privacy Policy</a>
+      </nav>
+      <nav>
+        <h6 class="footer-title">Social</h6>
+        <div class="grid grid-flow-col gap-4">
+          <a href="#" class="text-2xl"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-2xl"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-2xl"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </nav>
+      <aside>
+        <p class="text-sm">© 2025 GreenNest. All rights reserved.</p>
+      </aside>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast toast-top toast-end z-50"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
